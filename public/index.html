@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Advento em Família. Finalize sua compra por R$ 97,00 com Pix.">
+  <meta name="theme-color" content="#f5f4f1"><title>Advento em Família | Checkout</title>
+  <link rel="icon" href="/pix.svg" type="image/svg+xml"><link rel="stylesheet" href="/styles.css">
+  <script src="/vendor/qrcode.js" defer></script><script src="/checkout.js" type="module"></script>
+</head>
+<body>
+  <main class="checkout">
+    <div class="country"><span aria-hidden="true">🇧🇷</span> Brasil</div>
+    <header class="product">
+      <img class="cover" src="/capa.webp" alt="Capa do Advento em Família" width="80" height="80">
+      <div><h1>Advento em Família</h1><p>Autor: Samia Marsili</p><strong class="product-price">R$ 97,00</strong></div>
+    </header>
+    <noscript><p class="notice error">Ative o JavaScript do navegador para preencher seus dados e gerar o Pix.</p></noscript>
+    <form id="checkout-form" novalidate>
+      <fieldset id="customer-fields">
+        <legend>Dados pessoais</legend>
+        <div class="field"><label for="email">Seu email</label><input id="email" name="email" type="email" autocomplete="email" placeholder="Digite seu email para receber a compra" maxlength="254" required><span class="field-error" id="email-error"></span></div>
+        <div class="field"><label for="emailConfirmation">Confirme seu email</label><input id="emailConfirmation" name="emailConfirmation" type="email" autocomplete="off" placeholder="Digite novamente seu email" maxlength="254" required><span class="field-error" id="emailConfirmation-error"></span></div>
+        <div class="field"><label for="name">Nome completo</label><input id="name" name="name" autocomplete="name" placeholder="Digite seu nome completo" maxlength="120" required><span class="field-error" id="name-error"></span></div>
+        <div class="field-row">
+          <div class="field"><label for="cpf">CPF</label><input id="cpf" name="cpf" inputmode="numeric" autocomplete="off" placeholder="Digite o número do seu CPF" maxlength="14" required><span class="field-error" id="cpf-error"></span></div>
+          <div class="field"><label for="phone">Celular</label><div class="phone-input"><span aria-hidden="true">🇧🇷 +55</span><input id="phone" name="phone" type="tel" autocomplete="tel-national" placeholder="(11) 96123-4567" maxlength="15" required></div><span class="field-error" id="phone-error"></span></div>
+        </div>
+        <div class="field"><label for="postalCode">Código postal (CEP)</label><input id="postalCode" name="postalCode" inputmode="numeric" autocomplete="postal-code" placeholder="Digite aqui seu CEP" maxlength="9" required><span class="field-error" id="postalCode-error"></span></div>
+        <div class="honeypot" aria-hidden="true"><label for="website">Website</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+      </fieldset>
+      <section class="payment-method" aria-labelledby="payment-heading">
+        <h2 id="payment-heading">Forma de pagamento</h2>
+        <div class="pix-option">
+          <div class="pix-label"><span class="selected-dot" aria-hidden="true"></span><img src="/pix.svg" width="26" height="26" alt=""><strong>Pix</strong></div>
+          <div class="pix-content">
+            <div class="pix-instructions"><p class="check-line"><span aria-hidden="true">✓</span> Após a confirmação do pagamento, solicite seu acesso pelo WhatsApp.</p><p class="pix-note">Pague com o aplicativo do seu banco.</p><button id="generate" class="button primary" type="submit" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="6" height="6" rx="1"/><rect x="15" y="3" width="6" height="6" rx="1"/><rect x="3" y="15" width="6" height="6" rx="1"/><path d="M15 14v7m-3-7h9m-3 3v4h3"/></svg><span>Gerar código QR</span></button></div>
+            <svg class="qr-decoration" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="7" aria-hidden="true"><rect x="7" y="7" width="32" height="32" rx="7"/><rect x="61" y="7" width="32" height="32" rx="7"/><rect x="7" y="61" width="32" height="32" rx="7"/><path d="M61 65v28m0-28h16V51m0 26h16v16"/><path d="M23 20v6m54-6v6M23 74v6" stroke-linecap="round"/></svg>
+          </div>
+        </div>
+      </section>
+      <p id="form-message" class="notice" role="status" aria-live="polite">Carregando pagamento…</p>
+    </form>
+    <section id="payment-panel" class="payment-panel" hidden aria-labelledby="pix-title">
+      <div class="payment-title"><img src="/pix.svg" width="32" height="32" alt=""><h2 id="pix-title" tabindex="-1">Pague R$ 97,00 com Pix</h2></div>
+      <p>Escaneie o código QR ou copie o código abaixo no aplicativo do seu banco.</p>
+      <div id="qr-container" hidden><img id="qr-image" class="qr-image" alt="Código QR para pagar R$ 97,00" width="240" height="240"></div>
+      <p id="payment-status" class="payment-status" role="status" aria-live="polite">Aguardando pagamento</p>
+      <div id="code-container" hidden><label for="pix-code">Código Pix copia e cola</label><textarea id="pix-code" rows="3" readonly spellcheck="false"></textarea><button id="copy-code" class="button primary" type="button">Copiar código Pix</button></div>
+      <p id="payment-expiry" class="small"></p>
+      <button id="check-payment" class="button secondary" type="button">Já paguei, verificar pagamento</button>
+      <p id="payment-message" class="notice" role="status" aria-live="polite"></p>
+      <p class="small">A confirmação é verificada automaticamente a cada 30 segundos.</p>
+      <button id="new-payment" class="button secondary" type="button" hidden>Gerar um novo Pix</button>
+    </section>
+    <section class="order-summary" aria-labelledby="summary-title"><h2 id="summary-title">Detalhes da compra</h2><div class="summary-line"><span>Advento em Família</span><strong>R$ 97,00</strong></div><div class="summary-total"><span>Total</span><strong>R$ 97,00</strong></div></section>
+    <footer class="checkout-footer"><div class="secure"><img src="/shield.svg" width="22" height="22" alt=""><strong>Pagamento Seguro</strong></div><p>Precisa de ajuda? <a href="https://wa.me/5575988393742" target="_blank" rel="noopener noreferrer">Fale com nossa equipe</a>.</p><p><a href="/reembolso">Solicitar reembolso</a></p><p class="legal">Seus dados são usados para processar a compra e atender você. <a href="/privacidade.html">Política de privacidade</a>.</p></footer>
+  </main>
+  <div class="sticky-total"><div><span>Total da compra</span><strong>R$ 97,00</strong></div><span class="sticky-pix"><img src="/pix.svg" width="23" height="23" alt="">À vista no Pix</span></div>
+</body>
+</html>
