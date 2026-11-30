@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { checkoutConfig, createPayment, paymentStatus, receipt, signSession, readSession, validCpf } from '../lib/payment.js';
 const env = { NEXUM_CHAT_ID: 'test-account', NEXUM_API_CREDENTIAL: 'test-credential', CHECKOUT_SECRET: 'test-only-secret-with-more-than-32-characters' };
-const body = () => ({ orderToken: checkoutConfig(env).orderToken, name: 'João da Silva', email: 'teste@example.com', emailConfirmation: 'teste@example.com', cpf: '529.982.247-25', phone: '(75) 99999-9999', postalCode: '44000-000' });
+const body = () => ({ orderToken: checkoutConfig(env).orderToken, name: 'João da Silva', email: 'teste@example.com', emailConfirmation: 'teste@example.com', cpf: '529.982.247-25', phone: '(75) 99999-9999' });
 const respond = (data, status = 200, headers = {}) => async () => new Response(JSON.stringify(data), { status, headers: { 'Content-Type': 'application/json', ...headers } });
 const pending = { ok: true, tx_id: 'test_pix_123', amount: 97, qr_code_text: '000201-test-fixture', status: 'PENDING', expires_in_seconds: 1800 };
 

@@ -1,6 +1,6 @@
 const $ = id => document.getElementById(id);
 const form = $('checkout-form');
-const fields = ['email', 'emailConfirmation', 'name', 'cpf', 'phone', 'postalCode'];
+const fields = ['email', 'emailConfirmation', 'name', 'cpf', 'phone'];
 const KEY = 'fml.checkout.v1';
 let state = {}, config, busy = false, checking = false, timer, nextCheck = 0, cooldown;
 try { state = JSON.parse(sessionStorage.getItem(KEY) || '{}'); } catch { /* Storage can be unavailable in private browsing. */ }
@@ -28,7 +28,6 @@ function validate(data) {
   if (!/^[A-Za-z]{2,}(?: [A-Za-z]+)+$/.test(name)) invalid('name', 'Informe seu nome e sobrenome.');
   if (!validCpf(data.cpf)) invalid('cpf', 'Confira os números do seu CPF.');
   if (!/^[1-9]{2}9\d{8}$/.test(data.phone.replace(/\D/g, ''))) invalid('phone', 'Informe seu celular com DDD.');
-  if (data.postalCode.replace(/\D/g, '').length !== 8) invalid('postalCode', 'Informe um CEP com 8 números.');
   const first = fields.find(id => $(id).getAttribute('aria-invalid') === 'true');
   if (first) { $(first).focus(); message('Confira os campos indicados antes de continuar.', true); }
   return !first;
@@ -131,7 +130,6 @@ document.addEventListener('visibilitychange', () => { if (document.visibilitySta
 for (const id of fields) $(id).addEventListener('input', () => { $(id).removeAttribute('aria-invalid'); $(`${id}-error`).textContent = ''; });
 $('cpf').addEventListener('input', event => { const digits = event.target.value.replace(/\D/g, '').slice(0, 11); event.target.value = digits.replace(/^(\d{3})(\d)/, '$1.$2').replace(/^(\d{3})\.(\d{3})(\d)/, '$1.$2.$3').replace(/(\d{3})\.(\d{3})\.(\d{3})(\d)/, '$1.$2.$3-$4'); });
 $('phone').addEventListener('input', event => { const digits = event.target.value.replace(/\D/g, '').slice(0, 11); event.target.value = digits.replace(/^(\d{2})(\d)/, '($1) $2').replace(/(\d{5})(\d{1,4})$/, '$1-$2'); });
-$('postalCode').addEventListener('input', event => { event.target.value = event.target.value.replace(/\D/g, '').slice(0, 8).replace(/^(\d{5})(\d)/, '$1-$2'); });
 async function initialize() {
   if (state.payment?.token) {
     showPayment();
